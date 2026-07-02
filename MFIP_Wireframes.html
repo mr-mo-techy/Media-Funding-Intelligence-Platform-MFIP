@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MFIP — Dashboard Wireframes</title>
+<style>
+  :root{
+    --ink:#1c2530; --ink-soft:#5b6672; --line:#c7cdd4; --line-soft:#e2e6ea;
+    --paper:#fafbfc; --panel:#ffffff; --blueprint:#2a5f8f; --blueprint-soft:#eaf1f7;
+    --amber:#b8860b; --amber-soft:#fbf3de; --good:#3a7d5c; --good-soft:#e7f3ec;
+    --mono: 'SF Mono','Consolas',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Helvetica Neue',Arial,sans-serif;background:var(--paper);color:var(--ink);}
+  .topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .topbar h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.02em;}
+  .topbar .sub{font-size:11px;color:#aab3bd;font-weight:400;}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;}
+  .nav a{color:#cfd6dd;text-decoration:none;font-size:12px;padding:6px 10px;border-radius:3px;border:1px solid #3a4552;}
+  .nav a:hover{background:#2c3742;color:#fff;}
+  .page{max-width:1180px;margin:0 auto;padding:36px 28px 70px;}
+  .page-head{margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+  .page-head .eyebrow{font-family:var(--mono);font-size:10px;color:var(--blueprint);letter-spacing:.08em;text-transform:uppercase;}
+  .page-head h2{margin:2px 0 4px;font-size:22px;}
+  .page-head p{margin:0;font-size:12.5px;color:var(--ink-soft);max-width:720px;}
+  .adjust{background:var(--amber-soft);border-left:3px solid var(--amber);padding:9px 12px;font-size:11.5px;color:#6b5410;margin:14px 0 22px;line-height:1.5;}
+  .adjust b{color:#5a4400;}
+  .grid{display:grid;gap:14px;}
+  .kpis{grid-template-columns:repeat(5,1fr);}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;}
+  .kpi .n{font-size:24px;font-weight:700;line-height:1;}
+  .kpi .l{font-size:10.5px;color:var(--ink-soft);margin-top:6px;text-transform:uppercase;letter-spacing:.03em;}
+  .kpi .caveat{font-size:9.5px;color:var(--amber);margin-top:5px;font-style:italic;}
+  .row2{grid-template-columns:1.3fr .7fr;}
+  .row3{grid-template-columns:1fr 1fr 1fr;}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;}
+  .panel h3{margin:0 0 3px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);}
+  .panel .desc{font-size:10.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .placeholder{border:1.5px dashed var(--line);border-radius:4px;background:repeating-linear-gradient(135deg,#f4f6f8,#f4f6f8 8px,#eef1f3 8px,#eef1f3 16px);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:11px;font-family:var(--mono);text-align:center;padding:10px;}
+  .bar-region{display:flex;flex-direction:column;gap:7px;}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:8px;font-size:11px;}
+  .bar-track{background:var(--line-soft);border-radius:3px;height:14px;overflow:hidden;}
+  .bar-fill{background:var(--blueprint);height:100%;}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;}
+  th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);border-bottom:1.5px solid var(--ink);padding:6px 8px;}
+  td{padding:8px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  .badge{display:inline-block;font-size:9.5px;font-family:var(--mono);padding:2px 7px;border-radius:10px;white-space:nowrap;}
+  .badge-fixed{background:var(--blueprint-soft);color:var(--blueprint);}
+  .badge-ongoing{background:var(--good-soft);color:var(--good);}
+  .badge-flag{background:var(--amber-soft);color:var(--amber);}
+  .badge-sim{background:#f3e6f5;color:#7a3f8c;}
+  .tag{display:inline-block;font-size:9.5px;background:var(--line-soft);color:var(--ink-soft);padding:2px 6px;border-radius:3px;margin:1px 2px 1px 0;}
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+  .field{border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:11px;color:var(--ink-soft);background:#fff;}
+  .field.grow{flex:1;min-width:180px;}
+  .layout-explorer{grid-template-columns:220px 1fr;align-items:start;}
+  .filter-group{margin-bottom:16px;}
+  .filter-group h4{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);margin:0 0 8px;}
+  .filter-opt{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 0;color:var(--ink);}
+  .filter-opt input{margin:0;}
+  .amount-cell{font-family:var(--mono);font-size:11px;}
+  .amount-raw{color:var(--ink-soft);font-style:italic;}
+  .donor-grid{grid-template-columns:repeat(3,1fr);}
+  .donor-card{border:1px solid var(--line);border-radius:6px;padding:13px;background:#fff;}
+  .donor-card .name{font-weight:700;font-size:12.5px;margin-bottom:3px;}
+  .donor-card .meta{font-size:10px;color:var(--ink-soft);margin-bottom:8px;}
+  .stat-line{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-top:1px solid var(--line-soft);}
+  .kanban{grid-template-columns:repeat(5,1fr);align-items:start;}
+  .kcol h4{font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;display:flex;justify-content:space-between;}
+  .kcard{background:#fff;border:1px solid var(--line);border-radius:5px;padding:9px;font-size:10.5px;margin-bottom:8px;}
+  .kcard .t{font-weight:600;margin-bottom:4px;}
+  .banner{background:#f3e6f5;border:1px solid #d9b8e0;color:#5a2f66;font-size:11.5px;padding:10px 14px;border-radius:5px;margin-bottom:16px;line-height:1.5;}
+  .footer-note{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--ink-soft);}
+  section{scroll-margin-top:64px;}
+  .completeness{display:flex;flex-direction:column;gap:10px;}
+  .comp-row{font-size:11px;}
+  .comp-row .lbl{display:flex;justify-content:space-between;margin-bottom:3px;color:var(--ink-soft);}
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .row2,.row3,.donor-grid,.kanban,.layout-explorer{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>Media Funding Intelligence Platform</h1>
+    <div class="sub">High-fidelity wireframes · adjusted against 40-record GFMD sample dataset</div>
+  </div>
+  <div class="nav">
+    <a href="#p1">1 · Overview</a>
+    <a href="#p2">2 · Explorer</a>
+    <a href="#p3">3 · Donors</a>
+    <a href="#p4">4 · Pipeline</a>
+    <a href="#p5">5 · Data Health</a>
+  </div>
+</div>
+
+<!-- PAGE 1 — EXECUTIVE OVERVIEW -->
+<section id="p1" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Page 1 of 5</div>
+    <h2>Executive Overview</h2>
+    <p>Landing page. Answers "what's the current state of funding opportunities" in one screen — KPIs, geographic and thematic distribution, upcoming deadlines.</p>
+  </div>
+
+  <div class="adjust"><b>Adjusted for finding #1 &amp; #2:</b> the geographic view is a region bar chart, not a country map — GFMD data doesn't support country-level granularity except when a call names one country. "Closing This Month" is redefined to explicitly exclude Ongoing-deadline opportunities, since 57% of the sample has no fixed date.</div>
+
+  <div class="grid kpis">
+    <div class="kpi"><div class="n">40</div><div class="l">Active Opportunities</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">Closing this month</div><div class="caveat">Fixed-deadline only</div></div>
+    <div class="kpi"><div class="n">40</div><div class="l">New this week</div><div class="caveat">= dataset pull date</div></div>
+    <div class="kpi"><div class="n">21</div><div class="l">Total Donors</div></div>
+    <div class="kpi"><div class="n">7</div><div class="l">Regions Covered</div><div class="caveat">Region, not country</div></div>
+  </div>
+
+  <div class="grid row2" style="margin-top:14px;">
+    <div class="panel">
+      <h3>Opportunities by Region</h3>
+      <div class="desc">Bar, not map — matches actual field granularity in the source data.</div>
+      <div class="bar-region">
+        <div class="bar-row"><span>Global</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>14</span></div>
+        <div class="bar-row"><span>Europe</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span>11</span></div>
+        <div class="bar-row"><span>North America</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span>5</span></div>
+        <div class="bar-row"><span>Sub-Saharan Africa</span><div class="bar-track"><div class="bar-fill" style="width:32%"></div></div><span>4</span></div>
+        <div class="bar-row"><span>E. Europe / Caucasus / C. Asia</span><div class="bar-track"><div class="bar-fill" style="width:19%"></div></div><span>3</span></div>
+        <div class="bar-row"><span>Asia, Pacific &amp; Oceania</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span>2</span></div>
+        <div class="bar-row"><span>Not specified</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--line)"></div></div><span>3</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Funding by Theme</h3>
+      <div class="desc">Top 5 of 13 controlled themes.</div>
+      <div class="placeholder" style="height:170px;">donut chart<br>[theme_id join via Opportunity_Themes]</div>
+    </div>
+  </div>
+
+  <div class="grid row2" style="margin-top:14px;">
+    <div class="panel">
+      <h3>Upcoming Deadlines</h3>
+      <div class="desc">Fixed-deadline opportunities only, sorted ascending. Ongoing opportunities live in the Explorer, not here.</div>
+      <table>
+        <tr><th>Opportunity</th><th>Donor</th><th>Deadline</th></tr>
+        <tr><td>EC grants — Zimbabwe</td><td>European Commission</td><td><span class="badge badge-fixed">Jul 6</span></td></tr>
+        <tr><td>Sir Harry Evans Fellowship</td><td>Durham University</td><td><span class="badge badge-fixed">Jul 10</span></td></tr>
+        <tr><td>AI Accountability Fellowships</td><td>Pulitzer Center</td><td><span class="badge badge-fixed">Jul 12</span></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Insights Panel</h3>
+      <div class="desc">Auto-generated text summary, not a chart.</div>
+      <div style="font-size:11px;line-height:1.7;color:var(--ink-soft)">
+        "14 of this week's 40 opportunities are Global in scope. Journalismfund Europe and the Pulitzer Center account for 15 of the 21 donors' worth of listings. 3 opportunities close within 30 days — all Fixed-deadline; the remaining 37 are open with no immediate cutoff."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 — OPPORTUNITIES EXPLORER -->
+<section id="p2" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Page 2 of 5</div>
+    <h2>Opportunities Explorer</h2>
+    <p>Browse, filter, and search all opportunities. This is the workhorse page — where a grant manager actually finds something to apply to.</p>
+  </div>
+
+  <div class="adjust"><b>Adjusted for finding #2 &amp; #3:</b> Deadline filter is a toggle (Fixed / Ongoing / Either), not a date-range picker, since a date range would silently hide 23 of 40 rows. Amount column shows the raw text ("€400,000 per round," "N/A") whenever a clean numeric range isn't available — no invented numbers, no blank cells passed off as zero.</div>
+
+  <div class="grid layout-explorer">
+    <div class="panel">
+      <div class="filter-group">
+        <h4>Region</h4>
+        <label class="filter-opt"><input type="checkbox" checked>Global (14)</label>
+        <label class="filter-opt"><input type="checkbox" checked>Europe (11)</label>
+        <label class="filter-opt"><input type="checkbox" checked>North America (5)</label>
+        <label class="filter-opt"><input type="checkbox" checked>Sub-Saharan Africa (4)</label>
+      </div>
+      <div class="filter-group">
+        <h4>Theme</h4>
+        <label class="filter-opt"><input type="checkbox" checked>Investigative journalism</label>
+        <label class="filter-opt"><input type="checkbox" checked>Artificial Intelligence (AI)</label>
+        <label class="filter-opt"><input type="checkbox" checked>Environmental journalism</label>
+        <label class="filter-opt"><input type="checkbox">Media support</label>
+      </div>
+      <div class="filter-group">
+        <h4>Deadline type</h4>
+        <label class="filter-opt"><input type="radio" name="dl" checked>Either</label>
+        <label class="filter-opt"><input type="radio" name="dl">Fixed only</label>
+        <label class="filter-opt"><input type="radio" name="dl">Ongoing only</label>
+      </div>
+      <div class="filter-group">
+        <h4>Amount</h4>
+        <label class="filter-opt"><input type="checkbox" checked>Has stated amount</label>
+        <label class="filter-opt"><input type="checkbox" checked>Amount not specified</label>
+        <div style="font-size:9.5px;color:var(--ink-soft);margin-top:4px;">No numeric slider — 55% of records have no clean number to filter on.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="toolbar">
+        <div class="field grow">🔍 Search opportunity title or donor…</div>
+        <div class="field">Sort: Deadline ↑</div>
+      </div>
+      <table>
+        <tr><th>Opportunity</th><th>Donor</th><th>Theme</th><th>Deadline</th><th>Amount</th></tr>
+        <tr>
+          <td>Original reporting on AI and its impacts grant</td><td>Tarbell Center for AI Journalism</td>
+          <td><span class="tag">Artificial Intelligence (AI)</span></td>
+          <td><span class="badge badge-fixed">Jul 12, 2026</span></td>
+          <td class="amount-cell">$1,000–$20,000</td>
+        </tr>
+        <tr>
+          <td>Environmental Investigative Journalism Grants</td><td>Journalismfund Europe</td>
+          <td><span class="tag">Environmental journalism</span><span class="tag">Investigative journalism</span></td>
+          <td><span class="badge badge-fixed">Aug 6, 2026</span></td>
+          <td class="amount-cell amount-raw">€400,000 per round</td>
+        </tr>
+        <tr>
+          <td>Pulitzer Center Global Reporting Grants</td><td>Pulitzer Center</td>
+          <td><span class="tag">Media support</span></td>
+          <td><span class="badge badge-ongoing">Ongoing</span></td>
+          <td class="amount-cell">USD 5,000–10,000</td>
+        </tr>
+        <tr>
+          <td>Underreported Stories in Sub-Saharan Africa</td><td>Pulitzer Center</td>
+          <td><span class="tag">Advocacy &amp; Development</span></td>
+          <td><span class="badge badge-ongoing">Ongoing</span></td>
+          <td class="amount-cell amount-raw">Not specified</td>
+        </tr>
+        <tr>
+          <td>Media Freedom Rapid Response Emergency Support</td><td><span class="badge badge-flag">Not stated on source</span></td>
+          <td><span class="tag">Freedom of expression</span><span class="tag">Emergency support</span></td>
+          <td><span class="badge badge-ongoing">Ongoing</span></td>
+          <td class="amount-cell amount-raw">Not specified</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 — DONOR INTELLIGENCE -->
+<section id="p3" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Page 3 of 5</div>
+    <h2>Donor Intelligence</h2>
+    <p>Who's funding, how often, and how. Built around the Donors table standing independently of Opportunities.</p>
+  </div>
+
+  <div class="adjust"><b>Adjusted for finding #5 &amp; #6:</b> every donor card shows a <em>type</em> badge, now including Academic Institution and Investment Fund alongside Grantmaker/Foundation/Government — and a "publishes open calls" indicator, since MDIF and IMS are real donors with zero associated Opportunities. A donor with 0 listings is shown as a valid state, not an error.</div>
+
+  <div class="grid donor-grid">
+    <div class="donor-card">
+      <div class="name">Pulitzer Center</div>
+      <div class="meta">Grantmaker · United States</div>
+      <span class="badge badge-ongoing">Publishes open calls</span>
+      <div class="stat-line"><span>Opportunities</span><b>11</b></div>
+      <div class="stat-line"><span>Most common theme</span><b>Environmental journalism</b></div>
+      <div class="stat-line"><span>Typical deadline</span><b>Ongoing</b></div>
+    </div>
+    <div class="donor-card">
+      <div class="name">Journalismfund Europe</div>
+      <div class="meta">Grantmaker · Belgium</div>
+      <span class="badge badge-ongoing">Publishes open calls</span>
+      <div class="stat-line"><span>Opportunities</span><b>6</b></div>
+      <div class="stat-line"><span>Most common theme</span><b>Investigative journalism</b></div>
+      <div class="stat-line"><span>Typical deadline</span><b>Fixed, ~35 days out</b></div>
+    </div>
+    <div class="donor-card">
+      <div class="name">Media Development Investment Fund</div>
+      <div class="meta">Investment Fund · United States</div>
+      <span class="badge badge-flag">No public listings</span>
+      <div class="stat-line"><span>Opportunities</span><b>0*</b></div>
+      <div class="stat-line"><span>Model</span><b>Rolling debt/equity</b></div>
+      <div class="stat-line"><span>Note</span><b style="font-weight:400;font-size:10px;">*1 summary listing via GFMD only</b></div>
+    </div>
+    <div class="donor-card">
+      <div class="name">International Media Support</div>
+      <div class="meta">Implementing Organization · Denmark</div>
+      <span class="badge badge-flag">No public listings</span>
+      <div class="stat-line"><span>Opportunities</span><b>0</b></div>
+      <div class="stat-line"><span>Model</span><b>Partnership-based</b></div>
+      <div class="stat-line"><span>Note</span><b style="font-weight:400;font-size:10px;">Profile only — validates schema</b></div>
+    </div>
+    <div class="donor-card">
+      <div class="name">Durham University</div>
+      <div class="meta">Academic Institution · United Kingdom</div>
+      <span class="badge badge-ongoing">Publishes open calls</span>
+      <div class="stat-line"><span>Opportunities</span><b>1</b></div>
+      <div class="stat-line"><span>Most common theme</span><b>Media support</b></div>
+      <div class="stat-line"><span>Typical deadline</span><b>Fixed</b></div>
+    </div>
+    <div class="donor-card">
+      <div class="name">Not stated on source listing</div>
+      <div class="meta">Unknown · —</div>
+      <span class="badge badge-flag">Fallback donor record</span>
+      <div class="stat-line"><span>Opportunities</span><b>3</b></div>
+      <div class="stat-line"><span>Note</span><b style="font-weight:400;font-size:10px;">GFMD gave no org name</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4 — PIPELINE TRACKER -->
+<section id="p4" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Page 4 of 5</div>
+    <h2>Pipeline Tracker</h2>
+    <p>Personal workspace — save opportunities, track application status, review outcomes. The only page with user-specific (not shared) data.</p>
+  </div>
+
+  <div class="banner"><b>Simulated data notice —</b> this page requires the Pipeline table, which has no real outcome data in a publicly-sourced dataset. Every card below is illustrative. In the live build, each card and the Win Rate KPI carry a visible "Simulated" badge (<code>is_simulated = TRUE</code>) until real user history exists.</div>
+
+  <div class="grid kanban">
+    <div class="kcol">
+      <h4>Saved <span>3</span></h4>
+      <div class="kcard"><div class="t">AI Accountability Fellowships</div>Pulitzer Center · Jul 12<span class="badge badge-sim" style="margin-top:5px;display:inline-block;">Simulated</span></div>
+      <div class="kcard"><div class="t">Postcode Lottery Fund</div>Free Press Unlimited · Aug 7<span class="badge badge-sim" style="margin-top:5px;display:inline-block;">Simulated</span></div>
+    </div>
+    <div class="kcol">
+      <h4>In Progress <span>1</span></h4>
+      <div class="kcard"><div class="t">Fund for Investigative Journalism</div>FIJ · Sep 14<span class="badge badge-sim" style="margin-top:5px;display:inline-block;">Simulated</span></div>
+    </div>
+    <div class="kcol">
+      <h4>Submitted <span>1</span></h4>
+      <div class="kcard"><div class="t">Rapid Response Fund</div>Open Technology Fund · Ongoing<span class="badge badge-sim" style="margin-top:5px;display:inline-block;">Simulated</span></div>
+    </div>
+    <div class="kcol">
+      <h4>Won <span>0</span></h4>
+      <div class="placeholder" style="height:60px;">empty state:<br>"Nothing here yet"</div>
+    </div>
+    <div class="kcol">
+      <h4>Rejected <span>0</span></h4>
+      <div class="placeholder" style="height:60px;">empty state</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px;max-width:260px;">
+    <h3>Win Rate</h3>
+    <div class="n" style="font-size:24px;font-weight:700;">— %</div>
+    <div class="desc" style="margin-top:6px;">Not computed until ≥1 Won or Rejected status exists. Never shown as 0% by default — 0% and "no data yet" are different facts.</div>
+  </div>
+</section>
+
+<!-- PAGE 5 — DATA HEALTH -->
+<section id="p5" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Page 5 of 5 · Not in original roadmap</div>
+    <h2>Data Health &amp; Coverage</h2>
+    <p>New page, added directly in response to validation findings. Makes the dataset's own completeness visible instead of quietly hiding it — the kind of transparency a real BI product needs and most portfolio dashboards skip.</p>
+  </div>
+
+  <div class="adjust"><b>Why this page exists:</b> findings #2 and #3 showed that a majority of fields in this dataset are incomplete by nature of the source, not by error. Rather than let that surface as confusing blanks throughout Pages 1–4, it's surfaced once, honestly, here.</div>
+
+  <div class="grid row3">
+    <div class="panel">
+      <h3>Deadline Completeness</h3>
+      <div class="completeness">
+        <div class="comp-row"><div class="lbl"><span>Fixed deadline</span><span>17 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:42.5%"></div></div></div>
+        <div class="comp-row"><div class="lbl"><span>Ongoing</span><span>23 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:57.5%;background:var(--good)"></div></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Amount Completeness</h3>
+      <div class="completeness">
+        <div class="comp-row"><div class="lbl"><span>Numeric amount</span><span>18 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+        <div class="comp-row"><div class="lbl"><span>Raw text only / N/A</span><span>22 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--amber)"></div></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Donor Attribution</h3>
+      <div class="completeness">
+        <div class="comp-row"><div class="lbl"><span>Named donor</span><span>37 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:92.5%"></div></div></div>
+        <div class="comp-row"><div class="lbl"><span>Not stated on source</span><span>3 / 40</span></div><div class="bar-track"><div class="bar-fill" style="width:7.5%;background:var(--amber)"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px;">
+    <h3>Source Coverage</h3>
+    <div class="desc">This sample draws from GFMD only. MDIF and IMS appear as Donor profiles with no listed Opportunities — by design, not by gap.</div>
+    <table>
+      <tr><th>Source</th><th>Opportunities contributed</th><th>Donor-only rows</th><th>Model</th></tr>
+      <tr><td>GFMD</td><td>40</td><td>—</td><td>Structured listings aggregator</td></tr>
+      <tr><td>MDIF</td><td>0 direct <span style="color:var(--ink-soft)">(1 via GFMD summary)</span></td><td>1</td><td>Rolling debt/equity financing</td></tr>
+      <tr><td>IMS</td><td>0</td><td>1</td><td>Partnership-based, no open calls</td></tr>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    Wireframes v1 — built against the 40-record GFMD sample dataset and the validated Data Dictionary &amp; Schema. Next: design system (Phase 8) locks in real colors/type before build in Loveable begins.
+  </div>
+</section>
+
+</body>
+</html>
